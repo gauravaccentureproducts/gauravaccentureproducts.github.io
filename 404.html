@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting…</title>
+  <!-- Meta refresh as a fallback for clients that disable JS. The JS below
+       beats it to the punch on any modern browser. -->
+  <meta http-equiv="refresh" content="2; url=/" />
+  <style>
+    body {
+      background: #0f1115;
+      color: #e6e8ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+    }
+    .box { max-width: 480px; }
+    h1 { font-size: 1.5rem; margin-bottom: 12px; }
+    p { color: #9098a4; line-height: 1.6; }
+    a { color: #6c8cff; }
+    code { background: #181b22; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .spinner {
+      width: 32px; height: 32px; margin: 16px auto;
+      border: 3px solid #2a2f3a; border-top-color: #6c8cff;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner" id="spinner"></div>
+    <h1 id="title">Redirecting…</h1>
+    <p id="msg">Fixing URL case and sending you to the right page.</p>
+    <p id="manual" style="display:none">
+      If you aren't redirected, click here: <a id="link" href="/">go home</a>
+    </p>
+  </div>
+
+  <script>
+    /*
+     * Case-insensitive redirect handler.
+     *
+     * GitHub Pages URL paths are case-sensitive, but users often type the
+     * wrong case (especially on mobile keyboards). When a request misses
+     * any real repo path, this 404.html fires.
+     *
+     * Logic:
+     *   1. Grab the requested pathname.
+     *   2. Lowercase it.
+     *   3. If lowercase != original → redirect there (likely it'll match
+     *      a real lowercase repo like /lyricfuse/).
+     *   4. If lowercase == original → no point redirecting (would loop);
+     *      just show a friendly "not found" with a link home.
+     */
+    (function () {
+      var original = window.location.pathname;
+      var lowered  = original.toLowerCase();
+      var search   = window.location.search || "";
+      var hash     = window.location.hash || "";
+
+      if (lowered !== original) {
+        // The user typed the wrong case — fix it and forward.
+        var target = lowered + search + hash;
+        document.getElementById("title").textContent = "Redirecting to " + lowered;
+        // Use replace() so the bad URL doesn't sit in history (no back-button trap).
+        window.location.replace(target);
+      } else {
+        // Path is already lowercase — it really doesn't exist. Don't loop.
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("title").textContent = "Page not found";
+        document.getElementById("msg").innerHTML =
+          'The path <code>' + original + '</code> does not exist on this site.';
+        var manual = document.getElementById("manual");
+        manual.style.display = "block";
+        document.getElementById("link").textContent = "go to LyricFuse";
+        document.getElementById("link").href = "/lyricfuse/";
+      }
+    })();
+  </script>
+</body>
+</html>
