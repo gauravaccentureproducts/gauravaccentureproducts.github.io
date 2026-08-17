@@ -1,0 +1,36 @@
+# robots.txt for gauravhq.github.io
+#
+# This file is the ONLY robots.txt crawlers read for this domain. A robots.txt sitting inside a
+# project site (e.g. /the-ai-leaders-mind/robots.txt) is never fetched, so the rules and sitemap
+# lines for every project site have to live here to have any effect.
+#
+# Everything here is public and meant to be found. All crawlers are welcome, including the AI and
+# answer-engine crawlers: appearing in their indexes is the point.
+
+User-agent: *
+Allow: /
+
+# Explicit welcome for the major AI / answer-engine crawlers. Match is on the TOKEN NAME; version
+# suffixes (GPTBot/1.4 and so on) change on their own. anthropic-ai and Claude-Web are deprecated
+# tokens, kept only because they are harmless.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+
+# Every sitemap on this domain. The first is an index of the rest.
+Sitemap: https://gauravhq.github.io/sitemap.xml
+Sitemap: https://gauravhq.github.io/the-ai-leaders-mind/sitemap.xml
+Sitemap: https://gauravhq.github.io/selective-ambition/sitemap.xml
+Sitemap: https://gauravhq.github.io/nothing-gets-to-you/sitemap.xml

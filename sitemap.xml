@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sitemap INDEX for gauravhq.github.io. Submitting this one URL to Google Search Console or Bing
+     Webmaster Tools covers every project site on the domain, so each new site is one line here
+     rather than a separate submission. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://gauravhq.github.io/the-ai-leaders-mind/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://gauravhq.github.io/selective-ambition/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://gauravhq.github.io/nothing-gets-to-you/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>
